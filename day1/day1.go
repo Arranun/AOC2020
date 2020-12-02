@@ -11,12 +11,16 @@ import (
 func main() {
 	args := os.Args[1:]
 	input, err := helper.GetInput(args[0])
+	fmt.Println(input)
 	if err != nil {
 		fmt.Println(err)
 	}
-	fmt.Println(day1(input))
-	fmt.Println(day1_part2(input))
-
+	numbers, err := helper.MapToNumber(input)
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(day1(numbers))
+	fmt.Println(day1_part2(numbers))
 }
 
 func day1(numbers []int) int {
