@@ -18,10 +18,10 @@ func main() {
 	countPart2 := 0
 	for _, row := range input {
 		if checkPassword(disassembleRow(row)) {
-			count ++
+			count++
 		}
 		if checkPasswordPart2(disassembleRow(row)) {
-			countPart2 ++
+			countPart2++
 		}
 	}
 	fmt.Println(count)
@@ -43,11 +43,11 @@ func checkPassword(min int, max int, char string, password string) bool {
 
 func checkPasswordPart2(p1 int, p2 int, char string, password string) bool {
 	count := 0
-	if string(password[p1 - 1]) == char {
+	if string(password[p1-1]) == char {
 		count++
 	}
-	if string(password[p2 - 1]) == char {
-		count ++
+	if string(password[p2-1]) == char {
+		count++
 	}
 	return count == 1
 }

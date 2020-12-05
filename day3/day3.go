@@ -14,7 +14,6 @@ func main() {
 	}
 	fmt.Println(day3(input, 3, 1))
 	fmt.Println(day3Part2(input, [][]int{{1, 1}, {3, 1}, {5, 1}, {7, 1}, {1, 2}}))
-
 }
 
 func day3Part2(input []string, slopes [][]int) int {
