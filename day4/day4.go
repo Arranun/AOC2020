@@ -85,7 +85,7 @@ func isValidPart2(document string) bool {
 				return false
 			}
 		case "pid":
-			if match, _ := regexp.MatchString("[0-9]{8}", pair[1]); !match{
+			if match, _ := regexp.MatchString("^[0-9]{8}$", pair[1]); !match{
 				return false
 			}
 		}
