@@ -1,7 +1,9 @@
 package helper
 
 import (
+	"errors"
 	"io/ioutil"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -33,4 +35,24 @@ func MapToNumber(strings []string) ([]int, error) {
 		numbers = append(numbers, number)
 	}
 	return numbers, nil
+}
+
+func FindAddendsForSum (possibleAddends []int, sum int) (int, int, error) {
+	var array = make([]int,len(possibleAddends))
+	copy(array,possibleAddends)
+	sort.Ints(array)
+	p1 := 0
+	p2 := len(array) - 1
+	for p1 < p2 {
+		if array[p1]+array[p2] < sum {
+			p1++
+		}
+		if array[p1]+array[p2] > sum {
+			p2--
+		}
+		if array[p1]+array[p2] == sum {
+			return array[p1] , array[p2], nil
+		}
+	}
+	return 0,0,errors.New("No fitting Addends found")
 }

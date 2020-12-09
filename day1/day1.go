@@ -19,26 +19,16 @@ func main() {
 	if err != nil {
 		fmt.Println(err)
 	}
-	fmt.Println(day1(numbers))
+	fmt.Println(day1(numbers, 2020))
 	fmt.Println(day1_part2(numbers))
 }
 
-func day1(numbers []int) int {
-	goal := 2020
-	sort.Ints(numbers)
-	p1 := 0
-	p2 := len(numbers) - 1
-	for {
-		if numbers[p1]+numbers[p2] < goal {
-			p1++
-		}
-		if numbers[p1]+numbers[p2] > goal {
-			p2--
-		}
-		if numbers[p1]+numbers[p2] == goal {
-			return numbers[p1] * numbers[p2]
-		}
+func day1(numbers []int, goal int) int {
+	add1, add2, err := helper.FindAddendsForSum(numbers,goal)
+	if err != nil {
+		return 0
 	}
+	return add1 * add2
 }
 
 func day1_part2(numbers []int) (int, error) {
