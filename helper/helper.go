@@ -37,9 +37,9 @@ func MapToNumber(strings []string) ([]int, error) {
 	return numbers, nil
 }
 
-func FindAddendsForSum (possibleAddends []int, sum int) (int, int, error) {
-	var array = make([]int,len(possibleAddends))
-	copy(array,possibleAddends)
+func FindAddendsForSum(possibleAddends []int, sum int) (int, int, error) {
+	var array = make([]int, len(possibleAddends))
+	copy(array, possibleAddends)
 	sort.Ints(array)
 	p1 := 0
 	p2 := len(array) - 1
@@ -51,10 +51,10 @@ func FindAddendsForSum (possibleAddends []int, sum int) (int, int, error) {
 			p2--
 		}
 		if array[p1]+array[p2] == sum {
-			return array[p1] , array[p2], nil
+			return array[p1], array[p2], nil
 		}
 	}
-	return 0,0,errors.New("No fitting Addends found")
+	return 0, 0, errors.New("No fitting Addends found")
 }
 
 func SliceIndex(limit int, predicate func(i int) bool) int {
@@ -64,4 +64,20 @@ func SliceIndex(limit int, predicate func(i int) bool) int {
 		}
 	}
 	return -1
+}
+
+func DeleteAt(a []int, i int, ) []int {
+	return append(a[:i], a[i+1:]...)
+}
+
+func Equal(a, b []int) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i, v := range a {
+		if v != b[i] {
+			return false
+		}
+	}
+	return true
 }
