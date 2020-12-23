@@ -81,3 +81,12 @@ func Equal(a, b []int) bool {
 	}
 	return true
 }
+
+func Contains(elem int, array []int) bool{
+	for _, val := range array{
+		if val == elem{
+			return true
+		}
+	}
+	return false
+}
